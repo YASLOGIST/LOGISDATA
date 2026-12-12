@@ -1,0 +1,50 @@
+{
+  "version": "2.0",
+  "project": "YASLOGIST/LOGISDATA",
+  "profile": "logistics-data",
+  "mode": "shadow",
+  "release_authorized": false,
+  "evidence_status": "unverified",
+  "layers": {
+    "security_rules": [
+      "default deny; least privilege; isolated project trust",
+      "review dependencies and artifact provenance",
+      "bounded incident containment and rollback"
+    ],
+    "login_rules": [
+      "phishing-resistant privileged identity where supported",
+      "trusted-boundary authorization and revocable sessions",
+      "independent recovery; public resources do not require new login"
+    ],
+    "data_rules": [
+      "classification and minimization; scoped encryption keys",
+      "consent, provenance and rights; retention",
+      "isolation and tested recovery; no secrets in logs"
+    ],
+    "threat_map": [
+      {
+        "hypothesis": "unauthorized data export",
+        "status": "unverified",
+        "owner": "project maintainer"
+      },
+      {
+        "hypothesis": "dataset provenance loss",
+        "status": "unverified",
+        "owner": "project maintainer"
+      },
+      {
+        "hypothesis": "incorrect or stale logistics records",
+        "status": "unverified",
+        "owner": "project maintainer"
+      }
+    ],
+    "launch_checklist": [
+      "dataset provenance and usage rights",
+      "access boundary and export tests",
+      "restore and data integrity checks",
+      "independent signed evidence bound to exact artifact",
+      "SAST/SCA/secret scan where applicable",
+      "no unresolved high or critical findings; tested rollback"
+    ]
+  }
+}
